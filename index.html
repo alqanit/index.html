@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al-Qanit Qurba — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF4EC;
+    --paper:#F7EEE2;
+    --plum:#3D1F38;
+    --plum-deep:#241225;
+    --rose:#E89AB2;
+    --rose-hot:#D6577F;
+    --grape:#8A4FB0;
+    --lime:#D9F35B;
+    --ink:#241225;
+    --line:rgba(36,18,37,0.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:'Unbounded',sans-serif; color:var(--plum-deep);}
+  .mono{font-family:'Space Grotesk',monospace;}
+  a{color:var(--rose-hot); text-decoration:none;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px;}
+
+  /* noise/grain overlay */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:9999; pointer-events:none;
+    opacity:0.035; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- NAV ---------- */
+  nav{position:sticky; top:0; z-index:50; background:rgba(251,244,236,0.85); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
+  nav .wrap{display:flex; justify-content:space-between; align-items:center; padding:16px 28px;}
+  .nav-name{font-family:'Unbounded',sans-serif; font-weight:700; font-size:1.05rem; letter-spacing:-0.01em;}
+  .nav-name span{color:var(--rose-hot);}
+  .nav-links{display:flex; gap:8px; list-style:none;}
+  .nav-links a{
+    color:var(--ink); font-size:0.85rem; font-weight:600; padding:8px 16px; border-radius:100px;
+    font-family:'Space Grotesk',monospace;
+  }
+  .nav-links a:hover{background:var(--plum-deep); color:var(--cream);}
+  .nav-cta{
+    background:var(--plum-deep); color:var(--cream) !important; font-weight:600;
+    padding:8px 18px; border-radius:100px; font-size:0.85rem; font-family:'Space Grotesk',monospace;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative; padding:64px 0 0; overflow:hidden;}
+  .blob{position:absolute; border-radius:50%; filter:blur(2px); z-index:0;}
+  .blob1{width:520px; height:520px; top:-220px; right:-220px; background:radial-gradient(circle at 35% 35%, var(--rose) 0%, transparent 72%); opacity:0.55;}
+  .blob2{width:460px; height:460px; bottom:-260px; left:-200px; background:radial-gradient(circle at 60% 40%, var(--grape) 0%, transparent 70%); opacity:0.28;}
+  .hero-grid{position:relative; z-index:2; display:grid; grid-template-columns:1.05fr 0.95fr; gap:40px; align-items:center; padding-bottom:50px;}
+
+  .badge{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--plum-deep); color:var(--lime);
+    font-family:'Space Grotesk',monospace; font-size:0.74rem; font-weight:600;
+    letter-spacing:0.04em; text-transform:uppercase;
+    padding:8px 16px; border-radius:100px; margin-bottom:22px;
+  }
+  .badge .pulse{width:7px; height:7px; border-radius:50%; background:var(--lime); animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.25;}}
+
+  .hero h1{
+    font-size:clamp(2.6rem, 5.2vw, 4.2rem); font-weight:800; line-height:1.02; letter-spacing:-0.02em;
+    margin-bottom:20px;
+  }
+  .hero h1 .hl{
+    background:linear-gradient(100deg, var(--rose-hot), var(--grape));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p.lede{font-size:1.05rem; max-width:460px; opacity:0.78; margin-bottom:30px; line-height:1.6;}
+
+  .hero-actions{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:36px;}
+  .btn{
+    font-family:'Space Grotesk',monospace; font-weight:600; font-size:0.92rem;
+    padding:14px 26px; border-radius:100px; display:inline-flex; align-items:center; gap:8px;
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-primary{background:var(--plum-deep); color:var(--cream);}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 10px 24px -8px rgba(36,18,37,0.5);}
+  .btn-ghost{background:transparent; color:var(--plum-deep); border:1.5px solid var(--plum-deep);}
+  .btn-ghost:hover{background:var(--plum-deep); color:var(--cream);}
+
+  .stat-row{display:flex; gap:30px;}
+  .stat{font-family:'Unbounded',sans-serif;}
+  .stat .num{font-size:1.9rem; font-weight:700; color:var(--plum-deep); line-height:1;}
+  .stat .lbl{font-family:'Space Grotesk',monospace; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.04em; opacity:0.6; margin-top:4px;}
+
+  /* photo card */
+  .photo-card{position:relative; max-width:340px; margin:0 auto;}
+  .photo-tilt{
+    position:relative; border-radius:28px; overflow:hidden;
+    background:linear-gradient(160deg, var(--grape), var(--plum-deep));
+    padding:10px; box-shadow:0 30px 60px -20px rgba(36,18,37,0.45);
+    transform:rotate(-2deg);
+  }
+  .photo-tilt img{display:block; width:100%; height:100%; object-fit:cover; border-radius:20px; aspect-ratio:3/3.6;}
+  .sticker{
+    position:absolute; background:var(--lime); color:var(--plum-deep);
+    font-family:'Space Grotesk',monospace; font-weight:700; font-size:0.78rem;
+    padding:9px 16px; border-radius:14px; box-shadow:0 8px 20px -6px rgba(36,18,37,0.3);
+    transform:rotate(4deg);
+  }
+  .sticker-1{top:-14px; left:-22px;}
+  .sticker-2{bottom:18px; right:-26px; background:var(--cream); color:var(--plum-deep); transform:rotate(-6deg);}
+
+  /* ---------- MARQUEE ---------- */
+  .marquee{background:var(--plum-deep); padding:14px 0; overflow:hidden; white-space:nowrap;}
+  .marquee-track{display:inline-flex; animation:scroll 22s linear infinite; gap:0;}
+  .marquee-track span{
+    font-family:'Unbounded',sans-serif; font-size:0.95rem; color:var(--cream); font-weight:600;
+    padding:0 28px; display:inline-flex; align-items:center; gap:10px;
+  }
+  .marquee-track span::after{content:"✦"; color:var(--lime); font-size:0.8rem;}
+  @keyframes scroll{0%{transform:translateX(0);} 100%{transform:translateX(-50%);}}
+
+  /* ---------- SECTION SHARED ---------- */
+  section.block{padding:80px 0;}
+  .section-head{margin-bottom:44px; display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:16px;}
+  .section-tag{
+    font-family:'Space Grotesk',monospace; font-size:0.78rem; font-weight:600; text-transform:uppercase;
+    letter-spacing:0.05em; color:var(--rose-hot); display:block; margin-bottom:10px;
+  }
+  .section-head h2{font-size:clamp(1.9rem,3.4vw,2.6rem); font-weight:700; letter-spacing:-0.01em;}
+
+  /* ---------- EDUCATION ---------- */
+  .edu-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  .edu-card{
+    background:var(--paper); border:1.5px solid var(--line); border-radius:20px; padding:30px;
+    transition:transform 0.2s ease, border-color 0.2s ease;
+  }
+  .edu-card:hover{transform:translateY(-4px); border-color:var(--rose-hot);}
+  .edu-card .tag{
+    font-family:'Space Grotesk',monospace; font-size:0.72rem; font-weight:700; color:var(--cream);
+    background:var(--grape); padding:5px 12px; border-radius:8px; display:inline-block; margin-bottom:16px;
+  }
+  .edu-card h3{font-size:1.3rem; margin-bottom:8px;}
+  .edu-card p{font-size:0.92rem; opacity:0.72; line-height:1.6;}
+  .edu-card .gpa{
+    margin-top:16px; font-family:'Space Grotesk',monospace; font-weight:700; color:var(--rose-hot); font-size:1rem;
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skill-cloud{display:flex; flex-wrap:wrap; gap:12px;}
+  .pill{
+    font-family:'Space Grotesk',monospace; font-weight:600; font-size:0.95rem;
+    padding:13px 22px; border-radius:100px; border:1.5px solid var(--plum-deep);
+    background:transparent; transition:all 0.2s ease; cursor:default;
+  }
+  .pill:nth-child(odd){background:var(--plum-deep); color:var(--cream);}
+  .pill:hover{transform:translateY(-3px) rotate(-1deg); background:var(--rose-hot); color:var(--cream); border-color:var(--rose-hot);}
+
+  /* ---------- PUBLICATIONS ---------- */
+  .pub-list{display:flex; flex-direction:column; gap:14px;}
+  .pub-card{
+    background:var(--paper); border:1.5px solid var(--line); border-radius:18px;
+    padding:24px 26px; display:grid; grid-template-columns:60px 1fr; gap:20px; align-items:start;
+    transition:border-color 0.2s ease, transform 0.2s ease;
+  }
+  .pub-card:hover{border-color:var(--grape); transform:translateX(4px);}
+  .pub-idx{font-family:'Unbounded',sans-serif; font-weight:800; font-size:1.6rem; color:var(--rose); opacity:0.9;}
+  .pub-card h3{font-size:1.08rem; font-weight:600; margin-bottom:8px; color:var(--plum-deep); line-height:1.4;}
+  .pub-meta{font-family:'Space Grotesk',monospace; font-size:0.82rem; opacity:0.65;}
+  .pub-meta a{color:var(--rose-hot);}
+
+  /* ---------- BOOKS ---------- */
+  .book-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  .book-card{
+    background:linear-gradient(150deg, var(--plum-deep), var(--grape));
+    border-radius:20px; padding:28px; color:var(--cream);
+  }
+  .book-card .tag{
+    font-family:'Space Grotesk',monospace; font-size:0.72rem; font-weight:700; text-transform:uppercase;
+    background:var(--lime); color:var(--plum-deep); padding:5px 12px; border-radius:8px; display:inline-block; margin-bottom:16px;
+  }
+  .book-card h3{color:var(--cream); font-size:1.15rem; margin-bottom:8px; line-height:1.4;}
+  .book-card p{font-size:0.88rem; opacity:0.85; line-height:1.5;}
+
+  /* ---------- SERVICE ---------- */
+  .service-card{
+    background:var(--paper); border:1.5px solid var(--line); border-radius:20px;
+    padding:34px; display:flex; gap:24px; align-items:flex-start; flex-wrap:wrap;
+  }
+  .service-icon{
+    width:54px; height:54px; border-radius:14px; background:var(--lime); flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; font-size:1.4rem;
+  }
+  .service-card h3{font-size:1.25rem; margin-bottom:8px;}
+  .service-card p{font-size:0.94rem; opacity:0.75; max-width:520px;}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{background:var(--plum-deep); color:var(--cream); padding:90px 0 40px; margin-top:20px; position:relative; overflow:hidden;}
+  footer .blob{width:400px; height:400px; top:-180px; left:50%; transform:translateX(-50%); background:radial-gradient(circle, var(--rose) 0%, transparent 70%); opacity:0.18;}
+  footer .wrap{position:relative; z-index:1;}
+  footer h2{color:var(--cream); font-size:clamp(2.2rem,5vw,3.4rem); font-weight:800; letter-spacing:-0.02em; margin-bottom:18px; text-align:center;}
+  footer p.lede2{opacity:0.7; text-align:center; max-width:440px; margin:0 auto 40px; font-size:1rem;}
+  .contact-grid{display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-bottom:60px;}
+  .contact-chip{
+    font-family:'Space Grotesk',monospace; font-weight:600; font-size:0.9rem;
+    background:rgba(251,244,236,0.08); border:1.5px solid rgba(251,244,236,0.18);
+    padding:13px 22px; border-radius:100px; color:var(--cream); transition:all 0.2s ease;
+  }
+  .contact-chip:hover{background:var(--rose-hot); border-color:var(--rose-hot); transform:translateY(-2px);}
+  .foot-note{
+    padding-top:26px; border-top:1px solid rgba(251,244,236,0.14);
+    font-family:'Space Grotesk',monospace; font-size:0.8rem; opacity:0.5; text-align:center;
+  }
+
+  @media (max-width:780px){
+    .hero-grid{grid-template-columns:1fr; gap:48px;}
+    .nav-links{display:none;}
+    .edu-grid, .book-grid{grid-template-columns:1fr;}
+    .stat-row{gap:20px;}
+    .photo-card{max-width:260px;}
+    .wrap{padding:0 20px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="nav-name">qanit<span>.</span>qurba</span>
+    <ul class="nav-links">
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#publications">Research</a></li>
+      <li><a href="#books">Books</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Contact →</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge"><i class="pulse"></i> Open to collaboration</span>
+      <h1>Educator, Researcher<br>&amp; <span class="hl">Educational</span><br>Content Creator.</h1>
+      <p class="lede">Lecturer in Islamic Religious Education and researcher in Educational Technology — focused on learning innovation, digital literacy, and contemporary Islamic studies.</p>
+      <div class="hero-actions">
+        <a href="#publications" class="btn btn-primary">View My Research ↗</a>
+        <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><div class="num">7+</div><div class="lbl">Journal Publications</div></div>
+        <div class="stat"><div class="num">2</div><div class="lbl">Published Books</div></div>
+        <div class="stat"><div class="num">M.Pd.</div><div class="lbl">Educational Technology</div></div>
+      </div>
+    </div>
+    <div class="photo-card">
+      <div class="sticker sticker-1">M.Pd. ✓</div>
+      <div class="photo-tilt">
+        <img src="Pas_ftoto_Qanit.png" alt="Al-Qanit Qurba">
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>VIDEOGRAPHY</span><span>PHOTOGRAPHY</span><span>EDITING</span><span>GRAPHIC DESIGN</span><span>EDUCATIONAL RESEARCH</span><span>SOCIAL MEDIA</span>
+    <span>VIDEOGRAPHY</span><span>PHOTOGRAPHY</span><span>EDITING</span><span>GRAPHIC DESIGN</span><span>EDUCATIONAL RESEARCH</span><span>SOCIAL MEDIA</span>
+  </div>
+</div>
+
+<section class="block" id="education">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="section-tag">001 / Background</span><h2>Education</h2></div>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <span class="tag">2016 — 2021</span>
+        <h3>Bachelor's in Islamic Religious Education</h3>
+        <p>UIN Imam Bonjol Padang — concentration in Islamic Religious Education, accredited A.</p>
+        <div class="gpa">GPA 3.51</div>
+      </div>
+      <div class="edu-card">
+        <span class="tag">2021 — 2023</span>
+        <h3>Master's in Educational Technology</h3>
+        <p>Universitas Negeri Padang — concentration in Educational Technology.</p>
+        <div class="gpa">GPA 3.71</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="skills" style="background:var(--paper);">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="section-tag">002 / Competencies</span><h2>Skills</h2></div>
+    </div>
+    <div class="skill-cloud">
+      <span class="pill">🎥 Videography</span>
+      <span class="pill">📸 Photography</span>
+      <span class="pill">✂️ Video Editing</span>
+      <span class="pill">🖼️ Photo Editing</span>
+      <span class="pill">🎨 Graphic Design</span>
+      <span class="pill">📱 Social Media Tools</span>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="publications">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="section-tag">003 / Research</span><h2>Journal Publications</h2></div>
+    </div>
+    <div class="pub-list">
+      <div class="pub-card">
+        <span class="pub-idx">01</span>
+        <div>
+          <h3>Analysis of the Scramble-Type Cooperative Learning Model in Islamic Religious Education</h3>
+          <p class="pub-meta">December 2022 · Vol 7(2):503-514 · DOI: <a href="https://doi.org/10.25299/al-thariqah.2022.vol7(2).11523" target="_blank" rel="noopener">10.25299/al-thariqah.2022.vol7(2).11523</a></p>
+        </div>
+      </div>
+      <div class="pub-card">
+        <span class="pub-idx">02</span>
+        <div>
+          <h3>Biography of KH. Muhammad Mansur As: Islamic Education Leaders in Muara Tebo, Tebo District (1938–2002)</h3>
+          <p class="pub-meta">Vol. 1 No. 1 (2022) · International Journal of Education, Vocational and Social Science · DOI: <a href="https://doi.org/10.99075/ijevss.v1i01.77" target="_blank" rel="noopener">10.99075/ijevss.v1i01.77</a></p>
+        </div>
+      </div>
+      <div class="pub-card">
+        <span class="pub-idx">03</span>
+        <div>
+          <h3>Development of Learning Modules Based on the Halaqah Approach through the ADDIE Model</h3>
+          <p class="pub-meta">December 2023 · Vol 12 Issue 12 · Jurnal Penelitian Pendidikan IPA · DOI: <a href="https://doi.org/10.29303/jppipa.v9i12.5879" target="_blank" rel="noopener">10.29303/jppipa.v9i12.5879</a></p>
+        </div>
+      </div>
+      <div class="pub-card">
+        <span class="pub-idx">04</span>
+        <div>
+          <h3>Human Resource Management Practices at Pondok Pesantren Madrasah Tarbiyah Islamiyah Kapau</h3>
+          <p class="pub-meta">Vol 20 No. 2 (2024) · Contemporary Islamic Studies · DOI: <a href="https://doi.org/10.20414/jpk.v20i2.11768" target="_blank" rel="noopener">10.20414/jpk.v20i2.11768</a></p>
+        </div>
+      </div>
+      <div class="pub-card">
+        <span class="pub-idx">05</span>
+        <div>
+          <h3>Fundamental Human Resource Management Concepts for Islamic Educational Institutions</h3>
+          <p class="pub-meta">Vol. 3 No. 1 2024 · International Journal of Education abjadia · DOI: <a href="https://doi.org/10.18860/abj.v3i1.29828" target="_blank" rel="noopener">10.18860/abj.v3i1.29828</a></p>
+        </div>
+      </div>
+      <div class="pub-card">
+        <span class="pub-idx">06</span>
+        <div>
+          <h3>Human Resource Management Practices at Madrasah Tarbiyah Islamiyah Kapau Islamic Boarding School</h3>
+          <p class="pub-meta">DOI: <a href="https://doi.org/10.20414/jpk.v20i2.11768" target="_blank" rel="noopener">10.20414/jpk.v20i2.11768</a></p>
+        </div>
+      </div>
+      <div class="pub-card">
+        <span class="pub-idx">07</span>
+        <div>
+          <h3>Moral Education Values According to Imam Al-Ghazali's Perspective (Analytical Study of the Ihya' Ulumuddin)</h3>
+          <p class="pub-meta">Jurnal Prajaiswara · <a href="https://prajaiswara.jambiprov.go.id/index.php/file2/article/view/221" target="_blank" rel="noopener">prajaiswara.jambiprov.go.id</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="books" style="background:var(--paper);">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="section-tag">004 / Literacy</span><h2>Books &amp; Contributions</h2></div>
+    </div>
+    <div class="book-grid">
+      <div class="book-card">
+        <span class="tag">Editor</span>
+        <h3>Comparative Education in 3 Countries: Developed, Developing, and Islamic</h3>
+        <p>Authors: Dr. Aprizal Ahmad, M.Pd. &amp; Dr. Nini, M.A. — Published by Rajawali Pers. Officially registered in the National Library of Indonesia (OPAC).</p>
+      </div>
+      <div class="book-card">
+        <span class="tag">Author</span>
+        <h3>Introduction to the Qur'an and Hadith</h3>
+        <p>Published by CV. Gita Lentera.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="community">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="section-tag">005 / Social</span><h2>Community Service</h2></div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📖</div>
+      <div>
+        <h3>IKAMANDUPA Literacy Movement and Reading House in Nagari Taratak Sungai Lundang</h3>
+        <p>A community literacy initiative to promote a culture of reading among local residents. <a href="https://mimbarsumbar.id/gerakan-literasi-ikamandupa-dan-rumah-baca-di-nagari-taratak-sungai-lundang/" target="_blank" rel="noopener">Read more →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="blob"></div>
+  <div class="wrap">
+    <h2>Let's have a chat 👋</h2>
+    <p class="lede2">Open to research collaboration, academic mentoring, or publishing partnerships.</p>
+    <div class="contact-grid">
+      <a href="mailto:alqanitq@gmail.com" class="contact-chip">✉️ alqanitq@gmail.com</a>
+      <a href="mailto:alqanitqurbaq@gmail.com" class="contact-chip">✉️ alqanitqurbaq@gmail.com</a>
+      <a href="tel:+6281267592822" class="contact-chip">📞 +62 812-6759-282</a>
+      <a href="https://alqanitqurba.blogspot.com/" target="_blank" rel="noopener" class="contact-chip">🌐 blogspot.com</a>
+    </div>
+    <div class="foot-note">© 2026 Al-Qanit Qurba, M.Pd. — Built with dedication.</div>
+  </div>
+</footer>
+
+</body>
+</html>
